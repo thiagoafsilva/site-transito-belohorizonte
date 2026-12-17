@@ -2,6 +2,8 @@
 
 Relatório vivo do corredor **Otacílio Negrão de Lima × Av. Braúnas (Pampulha) ↔ Praça Sete (Centro)** — tempos de carro e transporte público, congestionamento e picos diários.
 
+Repositório: https://github.com/thiagoafsilva/site-transito-belohorizonte
+
 ## Free tier (padrão)
 
 - `USE_MOCK_TRAFFIC=true` por padrão: **nenhuma chamada à Google Routes** (custo zero).
