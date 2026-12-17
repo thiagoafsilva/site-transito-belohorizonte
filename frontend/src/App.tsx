@@ -83,7 +83,10 @@ export default function App() {
         <section id="ao-vivo" className="section">
           <div className="section__head">
             <h2>Situação ao vivo</h2>
-            <p>Atualização a cada hora. Fonte mock gratuita por padrão (sem custo de API).</p>
+            <p>
+              Atualização a cada hora. A fonte aparece no painel (Google Routes
+              ou mock de fallback).
+            </p>
           </div>
 
           {error && <p className="error">{error}</p>}

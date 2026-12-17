@@ -16,6 +16,40 @@ function congestionColor(level: Congestion | undefined): string {
   return "#2f6f4e";
 }
 
+/** Decode Google encoded polyline → [lat, lng][] */
+function decodePolyline(encoded: string): [number, number][] {
+  let index = 0;
+  let lat = 0;
+  let lng = 0;
+  const coordinates: [number, number][] = [];
+
+  while (index < encoded.length) {
+    let result = 0;
+    let shift = 0;
+    let b: number;
+    do {
+      b = encoded.charCodeAt(index++) - 63;
+      result |= (b & 0x1f) << shift;
+      shift += 5;
+    } while (b >= 0x20);
+    const dlat = result & 1 ? ~(result >> 1) : result >> 1;
+    lat += dlat;
+
+    result = 0;
+    shift = 0;
+    do {
+      b = encoded.charCodeAt(index++) - 63;
+      result |= (b & 0x1f) << shift;
+      shift += 5;
+    } while (b >= 0x20);
+    const dlng = result & 1 ? ~(result >> 1) : result >> 1;
+    lng += dlng;
+
+    coordinates.push([lat / 1e5, lng / 1e5]);
+  }
+  return coordinates;
+}
+
 export function CorridorMap({ data }: { data: CorridorResponse }) {
   const { pampulha, centro } = data.points;
   const worst =
@@ -27,11 +61,18 @@ export function CorridorMap({ data }: { data: CorridorResponse }) {
         return rank[b as Congestion] - rank[a as Congestion];
       })[0] ?? "livre";
 
-  const positions: [number, number][] = [
-    [pampulha.lat, pampulha.lng],
-    [-19.89, -43.955],
-    [centro.lat, centro.lng],
-  ];
+  const encoded =
+    data.legs.find((l) => l.direction === "pampulha_centro")?.drive?.polyline ||
+    data.legs.find((l) => l.drive?.polyline)?.drive?.polyline;
+
+  const positions: [number, number][] =
+    encoded && encoded.length > 0
+      ? decodePolyline(encoded)
+      : [
+          [pampulha.lat, pampulha.lng],
+          [-19.89, -43.955],
+          [centro.lat, centro.lng],
+        ];
 
   const center: [number, number] = [
     (pampulha.lat + centro.lat) / 2,
@@ -45,11 +86,12 @@ export function CorridorMap({ data }: { data: CorridorResponse }) {
         zoom={12}
         scrollWheelZoom={false}
         className="map-canvas"
-        attributionControl={false}
       >
+        {/* OpenStreetMap — sem API key (Carto passou a exigir) */}
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-          attribution='&copy; OpenStreetMap &copy; CARTO'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          maxZoom={19}
         />
         <Polyline
           positions={positions}
