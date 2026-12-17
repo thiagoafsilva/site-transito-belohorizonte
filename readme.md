@@ -10,6 +10,33 @@ Repositório: https://github.com/thiagoafsilva/site-transito-belohorizonte
 - Só habilite Google com chave + `USE_MOCK_TRAFFIC=false` e `MAX_GOOGLE_CALLS_PER_DAY=96` (abaixo do free allowance).
 - Frontend e API no plano Hobby da Vercel.
 
+## Onde configurar a API do Google Maps
+
+A chave fica **somente no backend** (nunca no frontend / nunca no Git).
+
+1. Crie um projeto no [Google Cloud Console](https://console.cloud.google.com/).
+2. Ative **Routes API** (e billing com quota/alerta no free tier).
+3. Crie uma API key e restrinja por IP do servidor (ou restrições da Vercel, se aplicável).
+4. Configure variáveis:
+
+**Local** — `backend/.env` (copie de `.env.example`):
+
+```bash
+GOOGLE_MAPS_API_KEY=sua_chave
+USE_MOCK_TRAFFIC=false
+MAX_GOOGLE_CALLS_PER_DAY=96
+```
+
+**Produção (Vercel, projeto `backend`)** — Settings → Environment Variables:
+
+| Variável | Valor |
+|----------|--------|
+| `GOOGLE_MAPS_API_KEY` | sua chave |
+| `USE_MOCK_TRAFFIC` | `false` |
+| `MAX_GOOGLE_CALLS_PER_DAY` | `96` |
+
+Depois faça redeploy da API. Com `USE_MOCK_TRAFFIC=true` (padrão), o site continua gratuito com dados simulados.
+
 ## Estrutura
 
 ```
