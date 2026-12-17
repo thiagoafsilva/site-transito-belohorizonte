@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+/data/
+.DS_Store
+.vercel
+credentials*.json
+*.log
+coverage/
+.vite/
+backend/data/
+frontend/dist/

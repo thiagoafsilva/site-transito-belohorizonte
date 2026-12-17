@@ -1,0 +1,51 @@
+:root {
+  --bg: #f7f5f0;
+  --bg-elevated: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --rule: #d4cfc5;
+  --ok: #2f6f4e;
+  --warn: #c47e00;
+  --critical: #b42318;
+  --accent: #1f4b6e;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --radius: 2px;
+}
+
+@keyframes brand-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-critical {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--critical) 35%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--critical) 0%, transparent);
+  }
+}
+
+@keyframes tick-fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
