@@ -55,22 +55,24 @@ export default function App() {
   return (
     <div className="page">
       <header className="hero">
-        <div className="hero__copy">
-          <p className="eyebrow">Relatório vivo · Belo Horizonte</p>
-          <h1 className="brand">Trânsito Pampulha</h1>
-          <p className="headline">
-            A fluidez do corredor Braúnas ↔ Praça Sete exige atenção agora.
-          </p>
-          <p className="lede">
-            Tempos de carro e transporte público, congestionamento e picos
-            diários para embasar a conversa com as autoridades.
-          </p>
-          <button type="button" className="cta" onClick={scrollLive}>
-            Ver situação agora
-          </button>
-        </div>
-        <div className="hero__visual" aria-hidden="true">
+        <div className="hero__backdrop" aria-hidden="true">
           <div className="hero__grid" />
+        </div>
+        <div className="hero__inner">
+          <div className="hero__copy">
+            <p className="eyebrow">Relatório vivo · Belo Horizonte</p>
+            <h1 className="brand">Trânsito Pampulha</h1>
+            <p className="headline">
+              A fluidez do corredor Braúnas ↔ Praça Sete exige atenção agora.
+            </p>
+            <p className="lede">
+              Tempos de carro e transporte público, congestionamento e picos
+              diários para embasar a conversa com as autoridades.
+            </p>
+            <button type="button" className="cta" onClick={scrollLive}>
+              Ver situação agora
+            </button>
+          </div>
           <p className="hero__caption">
             Otacílio Negrão de Lima × Av. Braúnas → Praça Sete
           </p>
@@ -164,31 +166,33 @@ export default function App() {
               intervenção.
             </p>
           </div>
-          <ul className="peaks">
-            {peaks.length === 0 && (
-              <li className="peaks__empty">Ainda sem histórico suficiente.</li>
-            )}
-            {peaks.map((p) => (
-              <li
-                key={`${p.day}-${p.direction}`}
-                className={
-                  p.congestion === "intenso" ? "peak peak--critical" : "peak"
-                }
-              >
-                <span className="peak__day mono">{p.day}</span>
-                <span className="peak__dir">{directionLabel(p.direction)}</span>
-                <span className="peak__time mono">
-                  {new Date(p.peak_at).toLocaleTimeString("pt-BR", {
-                    timeZone: "America/Sao_Paulo",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
-                <span className="tick">{formatDuration(p.duration_sec)}</span>
-                <StatusBadge level={p.congestion} />
-              </li>
-            ))}
-          </ul>
+          <div className="peaks-scroll">
+            <ul className="peaks">
+              {peaks.length === 0 && (
+                <li className="peaks__empty">Ainda sem histórico suficiente.</li>
+              )}
+              {peaks.map((p) => (
+                <li
+                  key={`${p.day}-${p.direction}`}
+                  className={
+                    p.congestion === "intenso" ? "peak peak--critical" : "peak"
+                  }
+                >
+                  <span className="peak__day mono">{p.day}</span>
+                  <span className="peak__dir">{directionLabel(p.direction)}</span>
+                  <span className="peak__time mono">
+                    {new Date(p.peak_at).toLocaleTimeString("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </span>
+                  <span className="tick">{formatDuration(p.duration_sec)}</span>
+                  <StatusBadge level={p.congestion} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </main>
 
