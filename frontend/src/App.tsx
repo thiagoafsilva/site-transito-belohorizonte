@@ -67,7 +67,7 @@ export default function App() {
             </p>
             <p className="lede">
               Tempos de carro e transporte público, congestionamento e picos
-              diários para embasar a conversa com as autoridades.
+              diários.
             </p>
             <button type="button" className="cta" onClick={scrollLive}>
               Ver situação agora
