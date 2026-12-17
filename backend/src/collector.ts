@@ -67,7 +67,15 @@ export async function runCollection(): Promise<CorridorPayload> {
     rows = buildMockSnapshots();
   }
 
-  const inserted = insertSnapshots(rows);
+  let inserted;
+  try {
+    inserted = insertSnapshots(rows);
+  } catch (err) {
+    console.error("[collector] persist failed; serving in-memory only", {
+      status: err instanceof Error ? err.message : "error",
+    });
+    inserted = rows.map((row, i) => ({ ...row, id: i + 1 }));
+  }
   const payload = toPayload(inserted, source, false);
   setCorridorCache(payload);
   return payload;

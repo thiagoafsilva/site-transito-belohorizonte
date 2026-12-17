@@ -50,8 +50,14 @@ function readStore(): StoreFile {
 }
 
 function writeStore(store: StoreFile) {
-  ensureDir(config.databasePath);
-  fs.writeFileSync(config.databasePath, JSON.stringify(store), "utf8");
+  try {
+    ensureDir(config.databasePath);
+    fs.writeFileSync(config.databasePath, JSON.stringify(store), "utf8");
+  } catch (err) {
+    console.error("[store] write failed", {
+      status: err instanceof Error ? err.message : "error",
+    });
+  }
 }
 
 export function insertSnapshots(

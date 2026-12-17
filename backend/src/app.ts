@@ -11,6 +11,8 @@ import type { Direction, Mode } from "./config.js";
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
+  // Vercel / reverse proxies set X-Forwarded-For
+  app.set("trust proxy", 1);
   app.use(helmet());
   app.use(
     cors({

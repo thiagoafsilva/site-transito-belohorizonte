@@ -25,11 +25,13 @@ export const config = {
   port: Number(process.env.PORT ?? 8787),
   nodeEnv: process.env.NODE_ENV ?? "development",
   corsOrigin: process.env.CORS_ORIGIN ?? "http://localhost:5173",
-  databasePath:
-    process.env.DATABASE_PATH ??
-    (process.env.VERCEL
-      ? "/tmp/traffic.json"
-      : path.join(__dirname, "..", "data", "traffic.json")),
+  // On Vercel the FS is read-only except /tmp — never use a local ./data path there.
+  databasePath: process.env.VERCEL
+    ? process.env.DATABASE_PATH?.startsWith("/tmp/")
+      ? process.env.DATABASE_PATH
+      : "/tmp/traffic.json"
+    : (process.env.DATABASE_PATH ??
+      path.join(__dirname, "..", "data", "traffic.json")),
   collectorCron: process.env.COLLECTOR_CRON ?? "0 * * * *",
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS ?? 60_000),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX ?? 60),
