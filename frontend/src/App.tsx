@@ -11,7 +11,7 @@ import {
 import { CorridorMap } from "./components/CorridorMap";
 import { StatusBadge } from "./components/StatusBadge";
 
-const HOUR_MS = 60 * 60 * 1000;
+const REFRESH_MS = 15 * 60 * 1000;
 
 function worstLevel(data: CorridorResponse): Congestion {
   const levels = data.legs
@@ -44,7 +44,7 @@ export default function App() {
 
   useEffect(() => {
     load();
-    const id = window.setInterval(load, HOUR_MS);
+    const id = window.setInterval(load, REFRESH_MS);
     return () => window.clearInterval(id);
   }, []);
 
@@ -84,8 +84,8 @@ export default function App() {
           <div className="section__head">
             <h2>Situação ao vivo</h2>
             <p>
-              Atualização a cada hora. A fonte aparece no painel (Google Routes
-              ou mock de fallback).
+              Atualização a cada 15 minutos. A fonte aparece no painel (Google
+              Routes ou mock de fallback).
             </p>
           </div>
 

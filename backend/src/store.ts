@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { CongestionLevel, Direction, Mode } from "./config.js";
-import { config } from "./config.js";
+import { STORE_VERSION, config } from "./config.js";
 
 export type Snapshot = {
   id: number;
@@ -18,6 +18,7 @@ export type Snapshot = {
 };
 
 type StoreFile = {
+  version: number;
   nextId: number;
   googleCallsToday: { date: string; count: number };
   snapshots: Snapshot[];
@@ -25,6 +26,7 @@ type StoreFile = {
 
 function emptyStore(): StoreFile {
   return {
+    version: STORE_VERSION,
     nextId: 1,
     googleCallsToday: { date: utcDate(), count: 0 },
     snapshots: [],
@@ -43,10 +45,23 @@ function readStore(): StoreFile {
   try {
     if (!fs.existsSync(config.databasePath)) return emptyStore();
     const raw = fs.readFileSync(config.databasePath, "utf8");
-    return { ...emptyStore(), ...JSON.parse(raw) } as StoreFile;
+    const parsed = JSON.parse(raw) as Partial<StoreFile>;
+    // Discard legacy history when schema/version changes
+    if (parsed.version !== STORE_VERSION) {
+      const wiped = emptyStore();
+      writeStore(wiped);
+      return wiped;
+    }
+    return { ...emptyStore(), ...parsed, version: STORE_VERSION };
   } catch {
     return emptyStore();
   }
+}
+
+export function resetStore(): StoreFile {
+  const wiped = emptyStore();
+  writeStore(wiped);
+  return wiped;
 }
 
 function writeStore(store: StoreFile) {

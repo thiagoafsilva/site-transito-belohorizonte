@@ -45,7 +45,10 @@ async function computeRoute(
     languageCode: "pt-BR",
   };
   if (mode === "drive") {
-    body.routingPreference = "TRAFFIC_AWARE";
+    // Closer to the Google Maps app estimate (Pro SKU)
+    body.routingPreference = "TRAFFIC_AWARE_OPTIMAL";
+    body.departureTime = new Date().toISOString();
+    body.trafficModel = "BEST_GUESS";
   }
 
   const fieldMask =

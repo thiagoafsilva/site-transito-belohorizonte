@@ -2,6 +2,7 @@ import { getCorridorCache } from "./cache.js";
 import {
   CENTRO,
   PAMPULHA,
+  config,
   type Direction,
 } from "./config.js";
 import type { CorridorPayload } from "./collector.js";
@@ -9,7 +10,10 @@ import { latestByDirectionMode } from "./store.js";
 
 export function readCorridor(): CorridorPayload | null {
   const cached = getCorridorCache();
-  if (cached) return cached;
+  if (cached) {
+    const ageMs = Date.now() - new Date(cached.updated_at).getTime();
+    if (ageMs <= config.cacheTtlMs) return cached;
+  }
 
   const snaps = latestByDirectionMode();
   if (!snaps.length) return null;
@@ -17,7 +21,7 @@ export function readCorridor(): CorridorPayload | null {
   const dirs: Direction[] = ["pampulha_centro", "centro_pampulha"];
   const ageMs =
     Date.now() - new Date(snaps[0]!.recorded_at).getTime();
-  const stale = ageMs > 60 * 60 * 1000;
+  const stale = ageMs > config.cacheTtlMs;
 
   return {
     updated_at: snaps[0]!.recorded_at,
