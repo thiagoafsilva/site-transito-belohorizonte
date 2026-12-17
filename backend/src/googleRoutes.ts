@@ -45,10 +45,9 @@ async function computeRoute(
     languageCode: "pt-BR",
   };
   if (mode === "drive") {
-    // Closer to the Google Maps app estimate (Pro SKU)
+    // Closer to the Google Maps app estimate (Pro SKU).
+    // Avoid departureTime/trafficModel here — they caused HTTP 400 on this key/project.
     body.routingPreference = "TRAFFIC_AWARE_OPTIMAL";
-    body.departureTime = new Date().toISOString();
-    body.trafficModel = "BEST_GUESS";
   }
 
   const fieldMask =
